@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKGAME | Level Up the Audience</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron, Rajdhani, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgDark: '#0b0e14',
+                        neonCyan: '#00f0ff',
+                        electricPurple: '#a855f7',
+                        cardDark: 'rgba(18, 24, 38, 0.72)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0e14;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(0, 240, 255, 0.05) 0%, transparent 40%);
+            overflow-x: hidden;
+        }
+
+        /* Subtle cyber grid background */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(16, 22, 34, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .glass-card-purple:hover {
+            border-color: rgba(168, 85, 247, 0.55);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.16);
+            transform: translateY(-4px);
+        }
+
+        /* Glowing Text & Borders */
+        .glow-cyan {
+            text-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+        }
+        .glow-purple {
+            text-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
+        }
+        .btn-neon-cyan {
+            background: linear-gradient(135deg, #00f0ff, #0284c7);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-neon-cyan:hover {
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.65);
+            transform: translateY(-2px);
+        }
+        .btn-neon-outline {
+            border: 1px solid rgba(168, 85, 247, 0.7);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+            transition: all 0.25s ease;
+        }
+        .btn-neon-outline:hover {
+            background: rgba(168, 85, 247, 0.15);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Animated Radial Ring */
+        .radial-progress {
+            transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background: rgba(16, 22, 34, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .faq-item.open {
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.1);
+        }
+        .faq-toggle:hover .faq-icon {
+            color: #ffffff;
+        }
+
+        /* ============ SECTION TABS & SUBTABS ============ */
+        section[id], div[id] {
+            scroll-margin-top: 9rem;
+        }
+        .tab-scroll::-webkit-scrollbar { display: none; }
+        .tab-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .tab-btn {
+            flex-shrink: 0;
+            padding: 0.5rem 1.05rem;
+            border-radius: 0.55rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.22s ease;
+            white-space: nowrap;
+            cursor: pointer;
+            line-height: 1.2;
+        }
+        .tab-btn:hover {
+            color: #e2e8f0;
+            border-color: rgba(0, 240, 255, 0.35);
+            background: rgba(0, 240, 255, 0.06);
+        }
+        .tab-btn.active {
+            color: #0b0e14;
+            background: linear-gradient(135deg, #00f0ff, #38bdf8);
+            border-color: transparent;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+        }
+        .tab-btn .tab-num {
+            opacity: 0.55;
+            margin-right: 0.35rem;
+            font-size: 0.7rem;
+        }
+
+        /* Desktop header nav as tabs */
+        .nav-tab {
+            position: relative;
+            padding-bottom: 3px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            background: none;
+            border: none;
+            font: inherit;
+            color: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+        }
+        .nav-tab:hover { color: #00f0ff; }
+        .nav-tab.active { color: #00f0ff; text-shadow: 0 0 14px rgba(0, 240, 255, 0.5); }
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: -3px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #00f0ff, #a855f7);
+        }
+
+        /* Dropdown menus in the header nav */
+        .nav-dd {
+            position: relative;
+        }
+        .nav-dd-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .nav-dd-toggle .chev {
+            width: 0.72rem;
+            height: 0.72rem;
+            transition: transform 0.22s ease;
+            opacity: 0.8;
+        }
+        .nav-dd:hover .chev,
+        .nav-dd:focus-within .chev {
+            transform: rotate(180deg);
+        }
+        /* invisible hover bridge so the menu doesn't close while moving the cursor down */
+        .nav-dd::after {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            right: -0.5rem;
+            top: 100%;
+            height: 1rem;
+        }
+        .nav-dd-menu {
+            position: absolute;
+            top: calc(100% + 0.85rem);
+            left: 50%;
+            min-width: 13.5rem;
+            padding: 0.45rem;
+            background: rgba(13, 19, 32, 0.97);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            border-radius: 0.8rem;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 26px rgba(0, 240, 255, 0.1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+            z-index: 60;
+        }
+        .nav-dd-menu-wide {
+            min-width: 15rem;
+            column-count: 2;
+            column-gap: 0.25rem;
+        }
+        .nav-dd:hover .nav-dd-menu,
+        .nav-dd:focus-within .nav-dd-menu {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
+        .dd-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.55rem 0.8rem;
+            margin: 0.1rem 0;
+            border-radius: 0.5rem;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #cbd5e1;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.86rem;
+            letter-spacing: 0.03em;
+            text-transform: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            break-inside: avoid;
+        }
+        .dd-item:hover {
+            color: #00f0ff;
+            background: rgba(0, 240, 255, 0.08);
+            border-color: rgba(0, 240, 255, 0.22);
+            padding-left: 1rem;
+        }
+        .dd-item.active {
+            color: #00f0ff;
+            background: rgba(0, 240, 255, 0.1);
+            border-color: rgba(0, 240, 255, 0.35);
+        }
+        .dd-item.active::before {
+            content: '▸';
+            margin-right: 0.4rem;
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        /* Mobile menu tab rows */
+        .mobile-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.45rem 0.6rem;
+            border-radius: 0.5rem;
+            color: #cbd5e1;
+            background: transparent;
+            border: 1px solid transparent;
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mobile-tab:hover { color: #00f0ff; background: rgba(255,255,255,0.04); }
+        .mobile-tab.active { color: #00f0ff; background: rgba(0, 240, 255, 0.08); border-color: rgba(0, 240, 255, 0.3); }
+        .sub-link {
+            text-align: left;
+            padding: 0.3rem 0.55rem;
+            border-radius: 0.4rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .sub-link:hover { color: #f5f3ff; border-color: rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.1); }
+
+        /* Subtab pills */
+        .subtab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .subtab-btn {
+            padding: 0.4rem 0.95rem;
+            border-radius: 9999px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .subtab-btn:hover {
+            color: #e2e8f0;
+            border-color: rgba(168, 85, 247, 0.5);
+            background: rgba(168, 85, 247, 0.08);
+        }
+        .subtab-btn.active {
+            color: #f5f3ff;
+            background: rgba(168, 85, 247, 0.22);
+            border-color: rgba(168, 85, 247, 0.7);
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
+        }
+
+        /* Remove outer top/bottom spacing of a subtab block so it sits neatly under the pill bar */
+        .sub-shown { margin-top: 0 !important; }
+        /* Animate tab panel content on switch */
+        @keyframes tabFadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-anim { animation: tabFadeUp 0.35s ease both; }
+    </style>
+</head>
+<body class="cyber-grid antialiased selection:bg-neonCyan selection:text-bgDark">
+
+    <!-- 1. Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-lg bg-[#0b0e14]/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#home" data-tab="home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neonCyan to-electricPurple p-[2px] shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                        <div class="w-full h-full bg-[#0b0e14] rounded-[10px] flex items-center justify-center">
+                            <!-- Gamepad SVG Icon -->
+                            <svg class="w-5 h-5 text-neonCyan group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h4m-2-2v4m7-1h.01M17 11h.01M7.5 7h9a4.5 4.5 0 014.436 5.28l-.7 4.2A3 3 0 0117.278 19a2.99 2.99 0 01-2.348-1.13L13.5 16h-3l-1.43 1.87A2.99 2.99 0 016.722 19a3 3 0 01-2.958-2.52l-.7-4.2A4.5 4.5 0 017.5 7z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-display font-black text-xl tracking-wider text-white">HK<span class="text-neonCyan glow-cyan">GAME</span></span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-rajdhani font-semibold tracking-wider uppercase text-slate-300">
+                    <button type="button" class="nav-tab active" data-tab="home">Home</button>
+
+                    <!-- The Issue dropdown -->
+                    <div class="nav-dd">
+                        <button type="button" class="nav-tab nav-dd-toggle" data-tab="issue" aria-haspopup="true" aria-expanded="false">The Issue
+                            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="nav-dd-menu" role="menu">
+                            <button type="button" role="menuitem" class="dd-item" data-tab="issue" data-sub="introduction">Introduction</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="issue" data-sub="issue">Survey Data</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="issue" data-sub="big-picture">Global &amp; Hong Kong</button>
+                        </div>
+                    </div>
+
+                    <!-- Why Esports dropdown -->
+                    <div class="nav-dd">
+                        <button type="button" class="nav-tab nav-dd-toggle" data-tab="why" aria-haspopup="true" aria-expanded="false">Why Esports
+                            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="nav-dd-menu" role="menu">
+                            <button type="button" role="menuitem" class="dd-item" data-tab="why" data-sub="benefits-core">Why Esports Matters</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="why" data-sub="how-gaming-helps">How Gaming Helps</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="why" data-sub="myth-fact">Myth vs Fact</button>
+                        </div>
+                    </div>
+
+                    <!-- Games dropdown (by genre) -->
+                    <div class="nav-dd">
+                        <button type="button" class="nav-tab nav-dd-toggle" data-tab="games" aria-haspopup="true" aria-expanded="false">Games
+                            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="nav-dd-menu nav-dd-menu-wide" role="menu">
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="all">All Games</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="sandbox">Sandbox</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="moba">Strategy / MOBA</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="tactical">Tactical / FPS</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="battleroyale">Battle Royale</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="simulation">Simulation</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="sports">Sports</button>
+                            <button type="button" role="menuitem" class="dd-item" data-tab="games" data-genre="racing">Racing</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="nav-tab" data-tab="careers">Careers</button>
+                    <button type="button" class="nav-tab" data-tab="campaign">Campaign</button>
+                    <button type="button" class="nav-tab" data-tab="faq">FAQ</button>
+                    <button type="button" class="nav-tab" data-tab="team">Team</button>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-neonCyan hover:bg-white/5 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0b0e14]/95 px-4 py-4 space-y-1.5 font-rajdhani uppercase tracking-wider text-sm max-h-[75vh] overflow-y-auto">
+            <button type="button" class="mobile-tab active" data-tab="home"><span class="text-[10px] opacity-60">01</span> Home</button>
+            <button type="button" class="mobile-tab" data-tab="issue"><span class="text-[10px] opacity-60">02</span> The Issue</button>
+            <div class="pl-7 grid grid-cols-2 gap-1.5 pb-1.5">
+                <button type="button" class="sub-link" data-tab="issue" data-sub="introduction">Introduction</button>
+                <button type="button" class="sub-link" data-tab="issue" data-sub="issue">Survey Data</button>
+                <button type="button" class="sub-link" data-tab="issue" data-sub="big-picture">Global &amp; HK</button>
+            </div>
+            <button type="button" class="mobile-tab" data-tab="why"><span class="text-[10px] opacity-60">03</span> Why Esports</button>
+            <div class="pl-7 grid grid-cols-2 gap-1.5 pb-1.5">
+                <button type="button" class="sub-link" data-tab="why" data-sub="benefits-core">Benefits</button>
+                <button type="button" class="sub-link" data-tab="why" data-sub="how-gaming-helps">How Gaming Helps</button>
+                <button type="button" class="sub-link" data-tab="why" data-sub="myth-fact">Myth vs Fact</button>
+            </div>
+            <button type="button" class="mobile-tab" data-tab="games"><span class="text-[10px] opacity-60">04</span> Popular Games</button>
+            <button type="button" class="mobile-tab" data-tab="careers"><span class="text-[10px] opacity-60">05</span> Careers in Esports</button>
+            <button type="button" class="mobile-tab" data-tab="campaign"><span class="text-[10px] opacity-60">06</span> Campaign &amp; Impact</button>
+            <button type="button" class="mobile-tab" data-tab="faq"><span class="text-[10px] opacity-60">07</span> FAQ</button>
+            <button type="button" class="mobile-tab" data-tab="team"><span class="text-[10px] opacity-60">08</span> Team</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="home" data-tab-panel="home" class="relative flex items-center pt-16 pb-20 md:pt-16 md:pb-20 overflow-hidden md:min-h-[calc(100vh-5.4rem)]">
+            <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-neonCyan/30 text-neonCyan text-xs sm:text-sm font-rajdhani font-semibold tracking-widest uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-neonCyan animate-pulse"></span>
+                    Po Leung Kuk Choi Kai Yau School • Year 9 Global Perspectives
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-white leading-tight max-w-4xl mx-auto mb-6">
+                    Level Up the Audience: <br class="hidden sm:block" />
+                    <span class="bg-gradient-to-r from-neonCyan via-sky-400 to-electricPurple bg-clip-text text-transparent">
+                        Bringing Esports to the Spotlight
+                    </span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                    HKGAME is a student-led initiative tackling the lack of esports tournament viewership in Hong Kong. Even though gaming is everywhere, only <span class="text-neonCyan font-semibold">38.5%</span> of youth regularly watch competitive esports—we are here to change that.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#issue" class="w-full sm:w-auto px-8 py-3.5 rounded-xl btn-neon-cyan text-[#0b0e14] font-rajdhani font-bold text-lg tracking-wider uppercase">
+                        Explore the Data
+                    </a>
+                    <a href="#campaign" class="w-full sm:w-auto px-8 py-3.5 rounded-xl btn-neon-outline text-white font-rajdhani font-bold text-lg tracking-wider uppercase flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-electricPurple" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        Follow Our Instagram Campaign
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.5 Introduction: Gaming Culture -->
+        <section id="introduction" data-tab-panel="issue" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">Introduction</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Gaming Culture</h2>
+                    <p class="text-slate-400 leading-relaxed">
+                        Nowadays, laptops, smartphones, and other electronic devices are an everyday part of life, making video gaming far more widespread and technologically advanced than it was 20 years ago. With faster processors, improved graphics, and high-speed internet, players can now enjoy massive virtual worlds and connect seamlessly with friends around the globe.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <p class="font-rajdhani font-bold uppercase tracking-wider text-neonCyan text-sm mb-6">Some of the most popular games today highlight this variety:</p>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                            <p class="text-slate-300 text-sm leading-relaxed"><span class="font-bold text-white">Minecraft</span> – A creative sandbox game where players can explore infinite worlds, gather resources, and build almost anything they imagine.</p>
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-electricPurple shrink-0"></span>
+                            <p class="text-slate-300 text-sm leading-relaxed"><span class="font-bold text-white">Dota 2</span> – A deeply strategic multiplayer online battle arena (MOBA) game where two teams of five compete to destroy the opposing base.</p>
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                            <p class="text-slate-300 text-sm leading-relaxed"><span class="font-bold text-white">Counter-Strike 2 (CS2)</span> – A fast-paced, competitive tactical shooter that emphasizes sharp reflexes, precision, and tight teamwork.</p>
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-electricPurple shrink-0"></span>
+                            <p class="text-slate-300 text-sm leading-relaxed"><span class="font-bold text-white">War Thunder (WT)</span> – A realistic vehicular combat game featuring detailed military aircraft, tanks, and naval vessels across historic and modern eras.</p>
+                        </li>
+                    </ul>
+
+                    <p class="text-slate-400 text-sm leading-relaxed mt-6 pt-6 border-t border-white/10">
+                        Beyond these four, titles like <span class="text-neonCyan font-semibold">PUBG: BATTLEGROUNDS</span>, <span class="text-electricPurple font-semibold">Apex Legends</span>, and <span class="text-neonCyan font-semibold">League of Legends</span> also draw huge player bases every day. Whether someone prefers relaxing creativity, intense competition, or realistic simulation, modern gaming offers an experience for nearly everyone.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. The Issue (Data Spotlight) -->
+        <section id="issue" data-tab-panel="issue" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">The Core Issue</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">E-Gaming Lack of Audience</h2>
+                    <p class="text-slate-400">
+                        Laptops, smartphones, and consoles are more accessible than ever compared to 20 years ago. Yet competitive esports tournaments still struggle to attract consistent local spectators.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Animated Radial Chart Card -->
+                    <div class="lg:col-span-5 glass-card rounded-2xl p-8 flex flex-col items-center justify-center text-center">
+                        <div class="relative w-56 h-56 flex items-center justify-center mb-6">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 200 200">
+                                <!-- Background Ring -->
+                                <circle cx="100" cy="100" r="82" stroke="rgba(255,255,255,0.08)" stroke-width="16" fill="none" />
+                                <!-- Progress Ring (38.5%) -->
+                                <circle id="radial-ring" class="radial-progress" cx="100" cy="100" r="82" 
+                                        stroke="url(#neonGrad)" stroke-width="16" stroke-linecap="round" 
+                                        fill="none" stroke-dasharray="515.22" stroke-dashoffset="515.22" />
+                                <defs>
+                                    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#00f0ff" />
+                                        <stop offset="100%" stop-color="#a855f7" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="stat-counter" class="font-display font-black text-4xl sm:text-5xl text-white glow-cyan">0.0%</span>
+                                <span class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-1">Watched Esports</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300 font-medium">
+                            Surveyed residents aged <span class="text-neonCyan font-bold">15–29</span> who reported watching esports tournaments within a six-month period.
+                        </p>
+                    </div>
+
+                    <!-- Breakdown & Analysis -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8">
+                            <h3 class="font-rajdhani font-bold text-2xl text-white mb-4">Viewership Gap Breakdown</h3>
+                            
+                            <!-- Sleek Visual Bar -->
+                            <div class="mb-6">
+                                <div class="flex justify-between text-sm font-rajdhani uppercase tracking-wider mb-2">
+                                    <span class="text-neonCyan font-bold">Watched Esports (38.5%)</span>
+                                    <span class="text-electricPurple font-bold">Unreached Audience (61.5%)</span>
+                                </div>
+                                <div class="w-full h-5 bg-white/10 rounded-full overflow-hidden flex">
+                                    <div id="bar-watched" class="h-full bg-gradient-to-r from-neonCyan to-sky-400 transition-all duration-1000" style="width: 0%;"></div>
+                                    <div id="bar-unreached" class="h-full bg-gradient-to-r from-electricPurple/70 to-fuchsia-600/70 transition-all duration-1000" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white/5 rounded-xl p-4 border border-white/5">
+                                    <h4 class="text-neonCyan font-bold font-rajdhani text-lg mb-1">Why Playing ≠ Watching</h4>
+                                    <p class="text-slate-400">Many students play casually with friends, yet do not follow organized tournaments due to low local promotion and busy schedules.</p>
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-4 border border-white/5">
+                                    <h4 class="text-electricPurple font-bold font-rajdhani text-lg mb-1">Misconceptions Exist</h4>
+                                    <p class="text-slate-400">Parents and non-gamers often overlook the teamwork, strategy, and career pathways behind competitive esports events.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5 The Bigger Picture (Global & Hong Kong) -->
+        <section id="big-picture" data-tab-panel="issue" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">The Bigger Picture</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">A Global Industry, A Local Opportunity</h2>
+                    <p class="text-slate-400">
+                        Our survey found that only 38.5% of young people in Hong Kong regularly watch esports tournaments. Yet around the world, competitive gaming has become a billion-dollar industry with more than 600 million viewers — and Hong Kong is now investing to become part of the action. The audience is not missing; it simply has not been introduced to the stage yet.
+                    </p>
+                </div>
+
+                <!-- Global Esports Stats -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-neonCyan glow-cyan">640.8M</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-2">Global Esports Audience (2025)</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-electricPurple glow-purple">47%</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-2">Audience Growth Since 2020 (435.7M → 640.8M)</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-white">US$1.8B</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-2">Global Esports Ecosystem Revenue, Up ~12% YoY (2025)</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-neonCyan glow-cyan">56%</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-2">Share of Esports Viewing That Happens on Mobile</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Hong Kong Timeline -->
+                    <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8">
+                        <h3 class="font-rajdhani font-bold text-2xl text-white mb-2">Hong Kong's Esports Moment</h3>
+                        <p class="text-slate-400 text-sm mb-7">From policy to podiums, Hong Kong has been building its esports scene step by step.</p>
+
+                        <ol class="relative border-l border-white/10 ml-2 space-y-7">
+                            <li class="pl-6 relative">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neonCyan shadow-[0_0_10px_rgba(0,240,255,0.7)]"></span>
+                                <p class="font-display font-bold text-sm text-neonCyan mb-1">2018</p>
+                                <h4 class="font-rajdhani font-bold text-lg text-white">HK$100 Million for Esports</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">The HKSAR Government earmarks HK$100 million in the Budget to promote the development of esports.</p>
+                            </li>
+                            <li class="pl-6 relative">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-electricPurple shadow-[0_0_10px_rgba(168,85,247,0.7)]"></span>
+                                <p class="font-display font-bold text-sm text-electricPurple mb-1">2019</p>
+                                <h4 class="font-rajdhani font-bold text-lg text-white">A Dedicated Home for Esports</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Cyberport opens Hong Kong's largest purpose-built esports venue, giving the city a stage for major tournaments and community events.</p>
+                            </li>
+                            <li class="pl-6 relative">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neonCyan shadow-[0_0_10px_rgba(0,240,255,0.7)]"></span>
+                                <p class="font-display font-bold text-sm text-neonCyan mb-1">2019–2021</p>
+                                <h4 class="font-rajdhani font-bold text-lg text-white">167 Projects Supported</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Cyberport's Esports Industry Facilitation Scheme funds tournaments, education programmes and promotional events, while the Esports Internship Scheme matches around 50 young people to industry placements.</p>
+                            </li>
+                            <li class="pl-6 relative">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-electricPurple shadow-[0_0_10px_rgba(168,85,247,0.7)]"></span>
+                                <p class="font-display font-bold text-sm text-electricPurple mb-1">2022–23</p>
+                                <h4 class="font-rajdhani font-bold text-lg text-white">Silver at the Asian Games</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Esports is contested as a medal event at the 19th Asian Games in Hangzhou — and the Hong Kong team wins silver.</p>
+                            </li>
+                            <li class="pl-6 relative">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neonCyan shadow-[0_0_10px_rgba(0,240,255,0.7)]"></span>
+                                <p class="font-display font-bold text-sm text-neonCyan mb-1">2024–25</p>
+                                <h4 class="font-rajdhani font-bold text-lg text-white">Backing Young Athletes</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">The Hong Kong Sports Institute supports 12 esports athletes through the Individual Athletes Support Scheme, and the Government's "M" Mark System welcomes major international esports events to Hong Kong.</p>
+                            </li>
+                            <li class="pl-6 relative">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-electricPurple shadow-[0_0_10px_rgba(168,85,247,0.7)]"></span>
+                                <p class="font-display font-bold text-sm text-electricPurple mb-1">2025</p>
+                                <h4 class="font-rajdhani font-bold text-lg text-white">World-Class Events on Home Soil</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">The Peacekeeper Elite Hong Kong Invitational at AsiaWorld-Expo and BLAST Premier Rivals (CS2) bring top international competition — and visiting fans — to the city.</p>
+                            </li>
+                            <li class="pl-6 relative">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neonCyan shadow-[0_0_10px_rgba(0,240,255,0.7)]"></span>
+                                <p class="font-display font-bold text-sm text-neonCyan mb-1">OLYMPIC HORIZON</p>
+                                <h4 class="font-rajdhani font-bold text-lg text-white">Esports on the Olympic Stage</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">The International Olympic Committee has approved the creation of the Olympic Esports Games — a clear signal that competitive gaming now belongs on the world's biggest sporting stage.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Why it matters -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8">
+                            <h3 class="font-rajdhani font-bold text-2xl text-white mb-4">Why This Matters to HKGAME</h3>
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                                    <p class="text-slate-300 leading-relaxed"><span class="font-bold text-white">The audience already exists.</span> 640.8 million people watch esports worldwide — our job is to connect local youth to that scene.</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-electricPurple shrink-0"></span>
+                                    <p class="text-slate-300 leading-relaxed"><span class="font-bold text-white">Hong Kong is investing.</span> Public funding, dedicated venues and international events are building a real local ecosystem.</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                                    <p class="text-slate-300 leading-relaxed"><span class="font-bold text-white">Awareness is the missing piece.</span> With only 38.5% of local youth watching, promotion is exactly where a student-led campaign can make a difference.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card glass-card-purple rounded-2xl p-6 sm:p-8">
+                            <p class="font-rajdhani font-semibold text-lg text-slate-200 leading-relaxed">"Gaming already speaks a global language — Hong Kong's next generation just needs a reason to tune in."</p>
+                            <p class="text-xs uppercase tracking-wider text-electricPurple mt-4 font-rajdhani font-bold">HKGAME Campaign Note</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500 mt-8 text-center">
+                    Sources: Newzoo Global Esports Report (2025); HKSAR Government press releases and Legislative Council papers (2025); Cyberport; International Olympic Committee (2025). Figures are rounded and may be updated as new reports are published.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Why Esports Matters (Benefits) -->
+        <section id="benefits" data-tab-panel="why" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Subtab bar (Benefits / How Gaming Helps / Myth vs Fact) is injected here -->
+                <div id="benefits-core">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-electricPurple text-sm mb-2">Campaign Message</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Why Esports Matters</h2>
+                    <p class="text-slate-400">
+                        Modern competitive gaming is far more than entertainment—here are the key benefits our Instagram campaign highlights.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center mb-5 text-neonCyan">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-2">Strategic Thinking &amp; Teamwork</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Fast-paced matches build quick decision-making, spatial awareness, clear communication, and coordinated team execution under pressure.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-electricPurple/10 border border-electricPurple/30 flex items-center justify-center mb-5 text-electricPurple">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-2">Global Connectivity &amp; Community</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            High-speed internet brings players and spectators together from around the world, fostering inclusive communities and cultural exchange.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center mb-5 text-neonCyan">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-2">Technological Advancement</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Esports pushes innovation in computer hardware, graphics rendering, low-latency networking, and live digital broadcasting.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 4 -->
+                    <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-electricPurple/10 border border-electricPurple/30 flex items-center justify-center mb-5 text-electricPurple">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-2">Career &amp; Industry Opportunities</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Beyond pro players, the industry creates jobs in shoutcasting, game development, event production, coaching, and digital media.
+                        </p>
+                    </div>
+                </div>
+                </div><!-- /#benefits-core -->
+
+                <!-- How Gaming Helps -->
+                <div id="how-gaming-helps" class="mt-16 md:mt-20 scroll-mt-24">
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">Benefits of Gaming</p>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">How Gaming Helps</h2>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 sm:p-8">
+                        <p class="text-slate-300 leading-relaxed mb-8">
+                            Have you ever been caught gaming during class, it is not the right thing to do, however, it is caused by the lack of time given to students to relax and game as the only time they feel that gaming is more rewarding and important is during lesson time.
+                        </p>
+
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                                <p class="text-slate-300 text-sm leading-relaxed">building problem-solving and teamwork.</p>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-electricPurple shrink-0"></span>
+                                <p class="text-slate-300 text-sm leading-relaxed">Confidence—believe in your own abilities—grows as you handle complex scenarios</p>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                                <p class="text-slate-300 text-sm leading-relaxed">critical thinking</p>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-electricPurple shrink-0"></span>
+                                <p class="text-slate-300 text-sm leading-relaxed">Challenges the Player, increasing their confidence in decision making</p>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                                <p class="text-slate-300 text-sm leading-relaxed">playing video games can reduce stress and improve mood</p>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-electricPurple shrink-0"></span>
+                                <p class="text-slate-300 text-sm leading-relaxed">traditional and challenging games can tap into our natural human drive towards improvement</p>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/5 md:col-span-2">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+                                <p class="text-slate-300 text-sm leading-relaxed">channel personal expression, identity, and creative interpretation</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Myth vs Fact -->
+                <div id="myth-fact" class="mt-16 md:mt-20 scroll-mt-24">
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <p class="font-rajdhani font-bold tracking-widest uppercase text-electricPurple text-sm mb-2">Separating Fact from Fiction</p>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Myth vs Fact</h2>
+                        <p class="text-slate-400">Esports still carries a few old stereotypes. Here is what the evidence actually says.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Myth 1 -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col">
+                            <div class="flex items-start gap-3 mb-4">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Myth</span>
+                                <p class="text-slate-300 text-sm font-semibold leading-snug">"Esports is just a hobby, not a real sport."</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-4 flex items-start gap-3 flex-1">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-neonCyan/15 border border-neonCyan/30 text-neonCyan text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Fact</span>
+                                <p class="text-slate-400 text-sm leading-relaxed">Esports was a medal event at the 19th Asian Games in Hangzhou — where Hong Kong won silver — and the International Olympic Committee has approved the creation of the Olympic Esports Games. Professional teams train with coaches, analysts and sports psychologists, just like any elite sport.</p>
+                            </div>
+                        </div>
+
+                        <!-- Myth 2 -->
+                        <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                            <div class="flex items-start gap-3 mb-4">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Myth</span>
+                                <p class="text-slate-300 text-sm font-semibold leading-snug">"You have to be a gamer to enjoy watching esports."</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-4 flex items-start gap-3 flex-1">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-neonCyan/15 border border-neonCyan/30 text-neonCyan text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Fact</span>
+                                <p class="text-slate-400 text-sm leading-relaxed">No game knowledge is needed. Most top titles follow simple formats with clear goals — destroy the base, defuse the bomb, or be the last team standing. Live casters explain every play in real time, so a first-time viewer can follow the story within minutes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Myth 3 -->
+                        <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                            <div class="flex items-start gap-3 mb-4">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Myth</span>
+                                <p class="text-slate-300 text-sm font-semibold leading-snug">"Gaming is a lonely, solo activity."</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-4 flex items-start gap-3 flex-1">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-neonCyan/15 border border-neonCyan/30 text-neonCyan text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Fact</span>
+                                <p class="text-slate-400 text-sm leading-relaxed">The biggest titles are team games. Whether it is a 5v5 MOBA, a tactical shooter, or a squad battle royale, success depends on constant communication, shared strategy and trust between teammates — skills that carry straight into school and work.</p>
+                            </div>
+                        </div>
+
+                        <!-- Myth 4 -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col">
+                            <div class="flex items-start gap-3 mb-4">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Myth</span>
+                                <p class="text-slate-300 text-sm font-semibold leading-snug">"There is no real career in gaming."</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-4 flex items-start gap-3 flex-1">
+                                <span class="shrink-0 px-2 py-0.5 rounded-md bg-neonCyan/15 border border-neonCyan/30 text-neonCyan text-[10px] font-rajdhani font-bold uppercase tracking-wider mt-0.5">Fact</span>
+                                <p class="text-slate-400 text-sm leading-relaxed">Only a tiny fraction of players ever go pro, but the industry runs on many other roles: coaches, data analysts, shoutcasters, broadcast producers, event managers, designers, and social media teams. Most esports jobs happen off the main stage.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Featured Popular Games -->
+        <section id="games" data-tab-panel="games" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">Spotlight Titles</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Featured Popular Games</h2>
+                    <p class="text-slate-400">
+                        From blocky sandboxes to tactical shooters, football pitches, basketball courts, and high-speed open-world racing, these thirteen titles show the sheer variety of modern gaming — and most of them have a competitive scene that spectators can follow.
+                    </p>
+                </div>
+
+                <!-- Games Data Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-neonCyan glow-cyan">13</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-1">Spotlight Titles</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-electricPurple glow-purple">7</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-1">Game Categories</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-white">3</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-1">Core Platforms (PC · Console · Mobile)</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="font-display font-black text-3xl text-neonCyan glow-cyan">$40M+</p>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mt-1">Largest Esports Prize Pool (Dota 2, 2021)</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Category Filters -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                    <p class="font-rajdhani font-bold uppercase tracking-wider text-slate-400 text-sm">Filter by genre</p>
+                    <div id="game-filters" class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-neonCyan text-[#0b0e14] transition-all">All</button>
+                        <button data-filter="sandbox" class="filter-btn px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Sandbox</button>
+                        <button data-filter="moba" class="filter-btn px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-white/5 text-slate-300 hover:bg-white/10 transition-all">MOBA / Strategy</button>
+                        <button data-filter="tactical" class="filter-btn px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Tactical / FPS</button>
+                        <button data-filter="battleroyale" class="filter-btn px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Battle Royale</button>
+                        <button data-filter="simulation" class="filter-btn px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Simulation</button>
+                        <button data-filter="sports" class="filter-btn px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Sports</button>
+                        <button data-filter="racing" class="filter-btn px-4 py-2 rounded-lg text-sm font-rajdhani font-bold uppercase tracking-wider bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Racing</button>
+                    </div>
+                </div>
+
+                <!-- Games Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="games-grid">
+                    <!-- Minecraft -->
+                    <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="sandbox">
+                        <div class="h-36 bg-gradient-to-br from-emerald-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-emerald-400 text-center leading-tight">MINECRAFT</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Sandbox</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Minecraft</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2011</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Mojang Studios · Microsoft</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                A creative sandbox game where players explore infinite worlds, gather resources, and build almost anything through collaboration.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console · Mobile</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">Sandbox · 1–4 co-op</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">350M+</span> copies sold worldwide</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan">Key Skill: Creativity &amp; Design</div>
+                        </div>
+                    </div>
+
+                    <!-- Dota 2 -->
+                    <div class="game-card glass-card glass-card-purple rounded-2xl overflow-hidden flex flex-col" data-category="moba">
+                        <div class="h-36 bg-gradient-to-br from-red-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-red-400 text-center leading-tight">DOTA 2</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-electricPurple/20 text-purple-300 border border-electricPurple/30">MOBA</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Dota 2</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2013</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Valve</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                A deeply strategic 5v5 multiplayer online battle arena (MOBA) where two teams compete to destroy the opposing base.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">5v5 · MOBA</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">$40M+</span> The International 2021 prize pool</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple">Key Skill: Macro Strategy</div>
+                        </div>
+                    </div>
+
+                    <!-- League of Legends -->
+                    <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="moba">
+                        <div class="h-36 bg-gradient-to-br from-blue-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-blue-400 text-center leading-tight">LEAGUE OF LEGENDS</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">MOBA</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">League of Legends</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2009</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Riot Games</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                One of the most-watched esports on the planet: two teams of five clash across a single map, using champions, roles, and objectives to destroy the enemy Nexus.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">5v5 · MOBA</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">100M+</span> monthly players (est.)</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan">Key Skill: Team Coordination</div>
+                        </div>
+                    </div>
+
+                    <!-- CS2 -->
+                    <div class="game-card glass-card glass-card-purple rounded-2xl overflow-hidden flex flex-col" data-category="tactical">
+                        <div class="h-36 bg-gradient-to-br from-amber-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-amber-400 text-center leading-tight">CS2</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-neonCyan/20 text-neonCyan border border-neonCyan/30">Tactical</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Counter-Strike 2</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2023</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Valve</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                A fast-paced, competitive tactical shooter emphasizing sharp reflexes, precision, economy management, and tight teamwork.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">5v5 · Tactical</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">1.82M</span> all-time Steam concurrent peak</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan">Key Skill: Precision &amp; Reflexes</div>
+                        </div>
+                    </div>
+
+                    <!-- Valorant -->
+                    <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="tactical">
+                        <div class="h-36 bg-gradient-to-br from-rose-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-rose-400 text-center leading-tight">VALORANT</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Tactical</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Valorant</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2020</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Riot Games</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                A precise 5v5 tactical shooter that blends sharp gunplay with unique agent abilities, where information, timing, and round economy decide each match.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">5v5 · Tactical</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">~19M</span> monthly players (2025 est.)</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple">Key Skill: Tactical Communication</div>
+                        </div>
+                    </div>
+
+                    <!-- PUBG: BATTLEGROUNDS -->
+                    <div class="game-card glass-card glass-card-purple rounded-2xl overflow-hidden flex flex-col" data-category="battleroyale">
+                        <div class="h-36 bg-gradient-to-br from-orange-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-orange-400 text-center leading-tight">PUBG</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">Battle Royale</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">PUBG: BATTLEGROUNDS</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2017</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">KRAFTON</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                The game that made battle royale a global genre: up to 100 players drop onto a shrinking island, scavenge for gear, and fight to be the last one standing.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console · Mobile</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">100 players · Solo/Squad</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">3.24M</span> all-time Steam peak (2018)</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple">Key Skill: Survival &amp; Positioning</div>
+                        </div>
+                    </div>
+
+                    <!-- Apex Legends -->
+                    <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="battleroyale">
+                        <div class="h-36 bg-gradient-to-br from-red-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-red-400 text-center leading-tight">APEX LEGENDS</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-red-500/20 text-red-300 border border-red-500/30">Battle Royale</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Apex Legends</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2019</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Respawn Entertainment · EA</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                A squad-based battle royale where three-player teams pick unique Legends and drop into a fast-paced arena that rewards movement, ping communication, and teamwork.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">60 players · Trios</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">624K</span> all-time Steam peak (2023)</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan">Key Skill: Fast Rotation &amp; Teamplay</div>
+                        </div>
+                    </div>
+
+                    <!-- Fortnite -->
+                    <div class="game-card glass-card glass-card-purple rounded-2xl overflow-hidden flex flex-col" data-category="battleroyale">
+                        <div class="h-36 bg-gradient-to-br from-violet-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-violet-400 text-center leading-tight">FORTNITE</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-electricPurple/20 text-purple-300 border border-electricPurple/30">Battle Royale</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Fortnite</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2017</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Epic Games</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                A free-to-play battle royale with a signature building system: 100 players compete while harvesting materials to build cover and outlast their rivals.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console · Mobile</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">100 players · Solo/Squad</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">650M+</span> registered accounts</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple">Key Skill: Building &amp; Quick Response</div>
+                        </div>
+                    </div>
+
+                    <!-- War Thunder -->
+                    <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="simulation">
+                        <div class="h-36 bg-gradient-to-br from-sky-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-sky-400 text-center leading-tight">WAR THUNDER</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Simulation</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">War Thunder (WT)</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2013</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Gaijin Entertainment</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                A realistic vehicular combat game featuring detailed military aircraft, tanks, and naval vessels across air, land, and sea.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console · Mobile</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">16v16 · Combined arms</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">70M+</span> registered players (est.)</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan">Key Skill: Situational Awareness</div>
+                        </div>
+                    </div>
+
+                    <!-- EA Sports FC 26 (FIFA) -->
+                    <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="sports">
+                        <div class="h-36 bg-gradient-to-br from-green-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-green-400 text-center leading-tight">EA SPORTS FC</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-green-500/20 text-green-300 border border-green-500/30">Sports</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">EA Sports FC 26 (FIFA)</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2025</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">EA Vancouver · EA Sports</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                The successor to the world-famous FIFA series: control 11-a-side matches with hundreds of licensed clubs and leagues, build a squad in Ultimate Team, or chase glory in Career mode.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console · Mobile</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">11v11 · Football</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">10M</span> copies sold in first 2 weeks</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan">Key Skill: Field Vision &amp; Decision Making</div>
+                        </div>
+                    </div>
+
+                    <!-- NBA 2K26 -->
+                    <div class="game-card glass-card glass-card-purple rounded-2xl overflow-hidden flex flex-col" data-category="sports">
+                        <div class="h-36 bg-gradient-to-br from-orange-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-orange-400 text-center leading-tight">NBA 2K</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">Sports</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">NBA 2K26</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2025</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Visual Concepts · 2K</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                The premier basketball simulation: run the court in 5-on-5 play, build your own player in MyCAREER, or assemble a dream roster in MyTEAM with lifelike motion and broadcast presentation.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · Console · Mobile</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">5v5 · Basketball</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">12M+</span> copies sold (2026)</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple">Key Skill: Court Awareness &amp; Teamwork</div>
+                        </div>
+                    </div>
+
+                    <!-- Forza Horizon 6 -->
+                    <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col" data-category="racing">
+                        <div class="h-36 bg-gradient-to-br from-fuchsia-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-fuchsia-400 text-center leading-tight">FORZA HORIZON 6</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">Racing</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Forza Horizon 6</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2026</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Playground Games · Xbox Game Studios</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                The Horizon Festival lands in Japan: explore the biggest open world in the series, collect and tune 550+ real-world cars, and race from Tokyo's city streets to mountain passes.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">Xbox Series X|S · PC · PS5</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">Open-world · Racing</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">550+</span> real-world cars at launch</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan">Key Skill: Racing Line &amp; Car Control</div>
+                        </div>
+                    </div>
+
+                    <!-- Battlefield 6 -->
+                    <div class="game-card glass-card glass-card-purple rounded-2xl overflow-hidden flex flex-col" data-category="tactical">
+                        <div class="h-36 bg-gradient-to-br from-indigo-900/70 to-[#0b0e14] flex items-center justify-center relative border-b border-white/5 px-8">
+                            <span class="font-display font-black text-xl tracking-widest text-indigo-400 text-center leading-tight">BATTLEFIELD 6</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-rajdhani font-bold uppercase rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Tactical / FPS</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-rajdhani font-bold text-xl text-white">Battlefield 6</h3>
+                                <span class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 shrink-0">2025</span>
+                            </div>
+                            <p class="text-[11px] font-rajdhani uppercase tracking-wider text-slate-500 mb-3">Battlefield Studios · DICE · EA</p>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">
+                                All-out warfare on a massive scale: 64-player combined-arms battles with tanks, fighter jets, and fully destructible environments across land, air, and sea.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Platforms</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">PC · PS5 · Xbox Series</p>
+                                </div>
+                                <div class="bg-white/5 rounded-lg px-2.5 py-2 border border-white/5">
+                                    <p class="text-[10px] font-rajdhani uppercase tracking-wider text-slate-500 leading-none mb-1">Format</p>
+                                    <p class="text-[11px] font-semibold text-slate-200 leading-snug">64 players · All-out warfare</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-neonCyan/5 rounded-lg px-3 py-2 border border-neonCyan/15 mb-4">
+                                <svg class="w-4 h-4 text-neonCyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                <span class="text-[11px] text-slate-300 leading-snug"><span class="font-bold text-neonCyan">747K</span> all-time Steam concurrent peak</span>
+                            </div>
+                            <div class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple">Key Skill: Combined-Arms Coordination</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Takeaways -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 mt-12">
+                    <h3 class="font-rajdhani font-bold text-2xl text-white mb-2">What the Data Tells Us</h3>
+                    <p class="text-slate-400 text-sm mb-6">Looking across all thirteen titles, three patterns stand out — and they connect directly back to our campaign goal.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white/5 rounded-xl p-5 border border-white/5">
+                            <h4 class="text-neonCyan font-bold font-rajdhani text-lg mb-2">1. There is a game for everyone</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Seven genres across three platforms mean there is a title for every taste — creative builders, strategists, sharpshooters, footballers, basketball stars, and racers alike. That breadth is exactly what our campaign wants to celebrate.
+                            </p>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-5 border border-white/5">
+                            <h4 class="text-electricPurple font-bold font-rajdhani text-lg mb-2">2. Team formats are easy to follow</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Most top titles are built around 5v5 teams or simple elimination rules, so a first-time spectator can understand a match within minutes — and still discover deeper layers of strategy over time.
+                            </p>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-5 border border-white/5">
+                            <h4 class="text-neonCyan font-bold font-rajdhani text-lg mb-2">3. The audience already exists</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Hundreds of millions of players and record-breaking concurrent peaks prove that interest in gaming is enormous. The gap is not a lack of fans — it is awareness of the competitive scene, which is what HKGAME aims to change.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 mt-6">
+                        Note: Player and sales figures are rounded approximations from publisher announcements and public player trackers (2025). They are included for illustration and may change over time.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5.5 Careers in Esports -->
+        <section id="careers" data-tab-panel="careers" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">Beyond the Stage</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Careers in Esports</h2>
+                    <p class="text-slate-400">
+                        Only a tiny fraction of players ever go pro — but every tournament needs far more than players. Here are six real pathways into the industry, each starting with skills you can build at school.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Pro Player -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" /></svg>
+                            </div>
+                            <span class="text-[10px] font-rajdhani font-bold uppercase tracking-wider text-slate-500">Pathway 01</span>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-1">Pro Player</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">Compete at the highest level, training daily with a roster and travelling to tournaments around the world.</p>
+                        <div class="space-y-2 text-xs">
+                            <p class="text-slate-400"><span class="text-neonCyan font-rajdhani font-bold uppercase tracking-wider">Skills:</span> elite game mastery, reflexes, communication, discipline</p>
+                            <p class="text-slate-400"><span class="text-neonCyan font-rajdhani font-bold uppercase tracking-wider">First step:</span> rank up and join a school or amateur team</p>
+                        </div>
+                    </div>
+
+                    <!-- Coach & Analyst -->
+                    <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-electricPurple/10 border border-electricPurple/30 flex items-center justify-center text-electricPurple">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                            </div>
+                            <span class="text-[10px] font-rajdhani font-bold uppercase tracking-wider text-slate-500">Pathway 02</span>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-1">Coach &amp; Analyst</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">Review matches, build game plans and help players improve through data and strategy.</p>
+                        <div class="space-y-2 text-xs">
+                            <p class="text-slate-400"><span class="text-electricPurple font-rajdhani font-bold uppercase tracking-wider">Skills:</span> game knowledge, data analysis, leadership</p>
+                            <p class="text-slate-400"><span class="text-electricPurple font-rajdhani font-bold uppercase tracking-wider">First step:</span> coach a school team or break down matches on video</p>
+                        </div>
+                    </div>
+
+                    <!-- Shoutcaster -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" /></svg>
+                            </div>
+                            <span class="text-[10px] font-rajdhani font-bold uppercase tracking-wider text-slate-500">Pathway 03</span>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-1">Shoutcaster / Host</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">Bring matches to life with live commentary, player interviews and desk analysis.</p>
+                        <div class="space-y-2 text-xs">
+                            <p class="text-slate-400"><span class="text-neonCyan font-rajdhani font-bold uppercase tracking-wider">Skills:</span> public speaking, quick thinking, game knowledge</p>
+                            <p class="text-slate-400"><span class="text-neonCyan font-rajdhani font-bold uppercase tracking-wider">First step:</span> cast a school or community tournament</p>
+                        </div>
+                    </div>
+
+                    <!-- Event Organiser -->
+                    <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-electricPurple/10 border border-electricPurple/30 flex items-center justify-center text-electricPurple">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+                            </div>
+                            <span class="text-[10px] font-rajdhani font-bold uppercase tracking-wider text-slate-500">Pathway 04</span>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-1">Event &amp; Tournament Organiser</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">Plan brackets, run venues and make sure every match of an event goes smoothly.</p>
+                        <div class="space-y-2 text-xs">
+                            <p class="text-slate-400"><span class="text-electricPurple font-rajdhani font-bold uppercase tracking-wider">Skills:</span> organisation, logistics, problem-solving</p>
+                            <p class="text-slate-400"><span class="text-electricPurple font-rajdhani font-bold uppercase tracking-wider">First step:</span> help run a school tournament with friends</p>
+                        </div>
+                    </div>
+
+                    <!-- Broadcast Producer -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" /></svg>
+                            </div>
+                            <span class="text-[10px] font-rajdhani font-bold uppercase tracking-wider text-slate-500">Pathway 05</span>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-1">Broadcast &amp; Video Producer</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">Direct live streams, cut highlight reels and design the on-screen experience for viewers.</p>
+                        <div class="space-y-2 text-xs">
+                            <p class="text-slate-400"><span class="text-neonCyan font-rajdhani font-bold uppercase tracking-wider">Skills:</span> streaming tools, video editing, storytelling</p>
+                            <p class="text-slate-400"><span class="text-neonCyan font-rajdhani font-bold uppercase tracking-wider">First step:</span> stream your own matches and edit highlights</p>
+                        </div>
+                    </div>
+
+                    <!-- Content Creator -->
+                    <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-electricPurple/10 border border-electricPurple/30 flex items-center justify-center text-electricPurple">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" /></svg>
+                            </div>
+                            <span class="text-[10px] font-rajdhani font-bold uppercase tracking-wider text-slate-500">Pathway 06</span>
+                        </div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-1">Content Creator &amp; Social Media</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">Grow a community with posts, videos and campaigns — just like HKGAME does with our Instagram project.</p>
+                        <div class="space-y-2 text-xs">
+                            <p class="text-slate-400"><span class="text-electricPurple font-rajdhani font-bold uppercase tracking-wider">Skills:</span> storytelling, design, audience insight</p>
+                            <p class="text-slate-400"><span class="text-electricPurple font-rajdhani font-bold uppercase tracking-wider">First step:</span> run the social media for a club or event</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-8 mt-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+                    <div class="w-12 h-12 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.187A2.115 2.115 0 004.8 18.5a71.618 71.618 0 0114.4 0 2.115 2.115 0 001.031-2.166 60.454 60.454 0 00-.491-6.187m-16.74 0a48.114 48.114 0 00-.325 3.09 2.115 2.115 0 001.09 1.995 71.612 71.612 0 0115.15 0 2.115 2.115 0 001.09-1.995 48.11 48.11 0 00-.325-3.09m-16.74 0a3 3 0 01-.579-.117 3 3 0 01-2.026-2.943V9.5a3 3 0 012.026-2.943A48.11 48.11 0 0112 6c2.652 0 5.248.19 7.74.557a3 3 0 012.026 2.943v.086a3 3 0 01-2.026 2.943 3.02 3.02 0 01-.579.117M12 12.75v5.25" /></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-rajdhani font-bold text-xl text-white mb-1">You Don't Have to Be a Pro Player to Work in Esports</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Industry recruiters group esports careers into five broad areas — competition &amp; performance, content &amp; broadcasting, marketing &amp; business, events &amp; operations, and education. The way in is the same for almost every role: pick one path, build the skill employers ask for, then get visible experience by volunteering at a school tournament, casting a community match, or running social media for a club. Every big stage started with a small local event.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Course of Action & Success Tracker (Instagram Campaign) -->
+        <section id="campaign" data-tab-panel="campaign" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-electricPurple text-sm mb-2">Course of Action</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Instagram Campaign &amp; Success Tracker</h2>
+                    <p class="text-slate-400">
+                        To solve the lack of audience, our group will publish educational Instagram posts promoting the benefits of esports and gaming. We measure success using <span class="text-neonCyan font-semibold">Likes, Follows, Shares, and Reach</span>.
+                    </p>
+                </div>
+
+                <!-- Live Success Metrics Dashboard -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 mb-12">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="font-rajdhani font-bold text-2xl text-white">Evidence &amp; Success Metrics</h3>
+                            <p class="text-slate-400 text-sm">Interactive preview tracker — adjust counts as your real Instagram post grows.</p>
+                        </div>
+                        <button id="simulate-boost" class="px-4 py-2 rounded-lg bg-electricPurple/20 hover:bg-electricPurple/30 border border-electricPurple/40 text-purple-200 font-rajdhani font-bold text-sm uppercase tracking-wider transition-all">
+                            + Simulate Engagement
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/5">
+                            <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mb-1">Total Likes</p>
+                            <p id="metric-likes" class="font-display font-bold text-2xl sm:text-3xl text-neonCyan">142</p>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/5">
+                            <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mb-1">New Follows</p>
+                            <p id="metric-follows" class="font-display font-bold text-2xl sm:text-3xl text-electricPurple">58</p>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/5">
+                            <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mb-1">Post Shares</p>
+                            <p id="metric-shares" class="font-display font-bold text-2xl sm:text-3xl text-sky-400">34</p>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/5">
+                            <p class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mb-1">Account Reach</p>
+                            <p id="metric-reach" class="font-display font-bold text-2xl sm:text-3xl text-emerald-400">610</p>
+                        </div>
+                    </div>
+
+                    <!-- Goal Progress Bar -->
+                    <div>
+                        <div class="flex justify-between text-xs font-rajdhani uppercase tracking-wider mb-2">
+                            <span class="text-slate-300">Campaign Goal: 1,000 Reach</span>
+                            <span id="goal-percent" class="text-neonCyan font-bold">61%</span>
+                        </div>
+                        <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                            <div id="goal-bar" class="h-full bg-gradient-to-r from-neonCyan to-electricPurple transition-all duration-500" style="width: 61%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mock Instagram Post Previews -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- IG Post 1 -->
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+                        <div class="p-3.5 flex items-center gap-3 border-b border-white/10">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-neonCyan to-electricPurple p-[1.5px]">
+                                <div class="w-full h-full bg-[#0b0e14] rounded-full flex items-center justify-center font-display text-[10px] font-bold text-neonCyan">HK</div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white leading-none">hkgame.official</p>
+                                <p class="text-[11px] text-slate-400">Hong Kong • Esports Awareness</p>
+                            </div>
+                        </div>
+                        <div class="h-44 bg-gradient-to-br from-[#0b0e14] via-slate-900 to-cyan-950 flex flex-col items-center justify-center p-6 text-center border-b border-white/5">
+                            <p class="font-display font-black text-4xl text-neonCyan glow-cyan mb-1">38.5%</p>
+                            <p class="font-rajdhani font-semibold uppercase tracking-wider text-sm text-white">Only 38.5% of youth watched esports in 6 months.</p>
+                        </div>
+                        <div class="p-4 text-xs text-slate-300 leading-relaxed">
+                            <span class="font-bold text-white">hkgame.official</span> Gaming is everywhere, so why aren't more people watching esports? Let's break down the stats and discover the competitive scene! #HKGAME #EsportsHK #GlobalPerspectives
+                        </div>
+                    </div>
+
+                    <!-- IG Post 2 -->
+                    <div class="glass-card glass-card-purple rounded-2xl overflow-hidden flex flex-col">
+                        <div class="p-3.5 flex items-center gap-3 border-b border-white/10">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-neonCyan to-electricPurple p-[1.5px]">
+                                <div class="w-full h-full bg-[#0b0e14] rounded-full flex items-center justify-center font-display text-[10px] font-bold text-electricPurple">HK</div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white leading-none">hkgame.official</p>
+                                <p class="text-[11px] text-slate-400">Hong Kong • Skills &amp; Benefits</p>
+                            </div>
+                        </div>
+                        <div class="h-44 bg-gradient-to-br from-[#0b0e14] via-slate-900 to-purple-950 flex flex-col items-center justify-center p-6 text-center border-b border-white/5">
+                            <p class="font-display font-black text-xl text-electricPurple glow-purple mb-2">MORE THAN A GAME</p>
+                            <p class="font-rajdhani font-semibold uppercase tracking-wider text-xs text-slate-200">Teamwork • Strategy • Global Community • Careers</p>
+                        </div>
+                        <div class="p-4 text-xs text-slate-300 leading-relaxed">
+                            <span class="font-bold text-white">hkgame.official</span> From Dota 2 macro strategy to CS2 team communication, competitive gaming builds real-world skills. Swipe to learn how! #LevelUpHK #GamingBenefits
+                        </div>
+                    </div>
+
+                    <!-- IG Post 3 -->
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+                        <div class="p-3.5 flex items-center gap-3 border-b border-white/10">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-neonCyan to-electricPurple p-[1.5px]">
+                                <div class="w-full h-full bg-[#0b0e14] rounded-full flex items-center justify-center font-display text-[10px] font-bold text-sky-400">HK</div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white leading-none">hkgame.official</p>
+                                <p class="text-[11px] text-slate-400">Hong Kong • Spotlight Poll</p>
+                            </div>
+                        </div>
+                        <div class="h-44 bg-gradient-to-br from-[#0b0e14] via-slate-900 to-sky-950 flex flex-col items-center justify-center p-6 text-center border-b border-white/5">
+                            <p class="font-display font-black text-xl text-white mb-2">WHICH GAME NEXT?</p>
+                            <p class="font-rajdhani font-semibold uppercase tracking-wider text-xs text-neonCyan">Minecraft • Dota 2 • CS2 • War Thunder</p>
+                        </div>
+                        <div class="p-4 text-xs text-slate-300 leading-relaxed">
+                            <span class="font-bold text-white">hkgame.official</span> Have you ever watched a live esports tournament? Vote in our story poll and tag a friend to watch the next finals together! #HKGAME #EsportsCommunity
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How You Can Support HKGAME -->
+                <div class="mt-14 md:mt-16">
+                    <div class="text-center max-w-3xl mx-auto mb-10">
+                        <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">Join the Movement</p>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-4">How You Can Support HKGAME</h2>
+                        <p class="text-slate-400">Change starts with a single follow, share or conversation. Here is how every student can help close the 61.5% viewership gap.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="glass-card rounded-2xl p-6 flex flex-col">
+                            <span class="font-display font-black text-2xl text-neonCyan glow-cyan mb-3">01</span>
+                            <h3 class="font-rajdhani font-bold text-lg text-white mb-2">Follow @hkgame.official</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Every like and follow helps our educational posts reach more students across Hong Kong.</p>
+                        </div>
+                        <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                            <span class="font-display font-black text-2xl text-electricPurple glow-purple mb-3">02</span>
+                            <h3 class="font-rajdhani font-bold text-lg text-white mb-2">Share With a Friend</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Send one post to someone who has never watched a tournament. First-time viewers are exactly who we want to reach.</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6 flex flex-col">
+                            <span class="font-display font-black text-2xl text-neonCyan glow-cyan mb-3">03</span>
+                            <h3 class="font-rajdhani font-bold text-lg text-white mb-2">Vote in Our Story Polls</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Tell us which games, players and stories you want to see next — your votes shape our upcoming posts.</p>
+                        </div>
+                        <div class="glass-card glass-card-purple rounded-2xl p-6 flex flex-col">
+                            <span class="font-display font-black text-2xl text-electricPurple glow-purple mb-3">04</span>
+                            <h3 class="font-rajdhani font-bold text-lg text-white mb-2">Watch a Match Together</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Pick a title from our top-13 list, tune into a live stream or highlights, and see how easy it is to get hooked.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6.5 Frequently Asked Questions -->
+        <section id="faq" data-tab-panel="faq" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-electricPurple text-sm mb-2">FAQ</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Frequently Asked Questions</h2>
+                    <p class="text-slate-400">Short answers to the questions we hear most often about esports, our survey and the campaign.</p>
+                </div>
+
+                <div class="space-y-4" id="faq-list">
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+                            <span class="font-rajdhani font-bold text-lg text-white">Is esports really a sport?</span>
+                            <svg class="faq-icon w-5 h-5 text-neonCyan shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-panel hidden px-6 pb-5 pt-4 text-sm text-slate-400 leading-relaxed border-t border-white/5">
+                            International sports bodies now treat it as one. Esports was a medal event at the 19th Asian Games in Hangzhou — where Hong Kong won silver — and the International Olympic Committee has approved the creation of the Olympic Esports Games. Like athletes in any sport, professional players train with coaches, analysts and sports psychologists.
+                        </div>
+                    </div>
+
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+                            <span class="font-rajdhani font-bold text-lg text-white">Where does the 38.5% figure come from?</span>
+                            <svg class="faq-icon w-5 h-5 text-neonCyan shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-panel hidden px-6 pb-5 pt-4 text-sm text-slate-400 leading-relaxed border-t border-white/5">
+                            From our own research. We looked at esports viewership among residents aged 15–29, and only 38.5% reported watching an esports tournament within a six-month period. That gap — the 61.5% who do not watch — is exactly the problem HKGAME was created to address.
+                        </div>
+                    </div>
+
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+                            <span class="font-rajdhani font-bold text-lg text-white">Why focus on watching instead of playing?</span>
+                            <svg class="faq-icon w-5 h-5 text-neonCyan shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-panel hidden px-6 pb-5 pt-4 text-sm text-slate-400 leading-relaxed border-t border-white/5">
+                            Playing is already popular — the missing piece is the audience. Without viewers, tournaments, teams and careers grow slowly. By turning casual players into curious spectators, and spectators into fans, our Instagram campaign supports the whole local esports scene.
+                        </div>
+                    </div>
+
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+                            <span class="font-rajdhani font-bold text-lg text-white">Do I need to understand games to enjoy esports?</span>
+                            <svg class="faq-icon w-5 h-5 text-neonCyan shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-panel hidden px-6 pb-5 pt-4 text-sm text-slate-400 leading-relaxed border-t border-white/5">
+                            Not at all. Most top titles follow simple formats with clear goals — destroy the base, defuse the bomb, or be the last team standing. Commentators explain every play in real time, so a first-time viewer can follow a match within minutes.
+                        </div>
+                    </div>
+
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+                            <span class="font-rajdhani font-bold text-lg text-white">How can my school or club get involved?</span>
+                            <svg class="faq-icon w-5 h-5 text-neonCyan shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-panel hidden px-6 pb-5 pt-4 text-sm text-slate-400 leading-relaxed border-t border-white/5">
+                            Start with this website: pick a title from our top-13 list, watch a highlights video together, then discuss what you noticed. Follow and share our campaign posts so more students discover the scene — and if your club runs an event, try out the roles listed in our Careers in Esports section.
+                        </div>
+                    </div>
+
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+                            <span class="font-rajdhani font-bold text-lg text-white">How is the campaign measured?</span>
+                            <svg class="faq-icon w-5 h-5 text-neonCyan shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-panel hidden px-6 pb-5 pt-4 text-sm text-slate-400 leading-relaxed border-t border-white/5">
+                            Four simple Instagram metrics: likes, follows, shares and reach. Our first target is 1,000 accounts reached, and the interactive tracker on this page follows our progress as the campaign grows.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Meet the Team (5-Member Planning Form Grid) -->
+        <section id="team" data-tab-panel="team" class="hidden py-16 md:py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <p class="font-rajdhani font-bold tracking-widest uppercase text-neonCyan text-sm mb-2">Group E • Roles &amp; Responsibilities</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">Meet the Team</h2>
+                    <p class="text-slate-400">
+                        Structured to match our 5-member Year 9 IGCSE Global Perspectives Team Project Planning Form.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                    <!-- Member 1 -->
+                    <div class="glass-card rounded-2xl p-5 flex flex-col text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-neonCyan/15 border border-neonCyan/40 flex items-center justify-center font-display font-bold text-neonCyan mb-4">M1</div>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Member 1</h3>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan mb-3">Project Coordinator</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Oversees timeline, manages the planning form, and coordinates group meetings &amp; deadlines.</p>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="glass-card glass-card-purple rounded-2xl p-5 flex flex-col text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-electricPurple/15 border border-electricPurple/40 flex items-center justify-center font-display font-bold text-electricPurple mb-4">M2</div>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Member 2</h3>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple mb-3">Data &amp; Research Lead</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Gathers survey statistics (38.5% viewership data) and verifies facts on esports benefits.</p>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="glass-card rounded-2xl p-5 flex flex-col text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-neonCyan/15 border border-neonCyan/40 flex items-center justify-center font-display font-bold text-neonCyan mb-4">M3</div>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Member 3</h3>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan mb-3">Content Creator</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Writes engaging captions and educational scripts for Instagram posts and website sections.</p>
+                    </div>
+
+                    <!-- Member 4 -->
+                    <div class="glass-card glass-card-purple rounded-2xl p-5 flex flex-col text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-electricPurple/15 border border-electricPurple/40 flex items-center justify-center font-display font-bold text-electricPurple mb-4">M4</div>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Member 4</h3>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-electricPurple mb-3">Graphic Designer</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Designs Instagram carousels, visual charts, and esports-themed branding for HKGAME.</p>
+                    </div>
+
+                    <!-- Member 5 -->
+                    <div class="glass-card rounded-2xl p-5 flex flex-col text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-neonCyan/15 border border-neonCyan/40 flex items-center justify-center font-display font-bold text-neonCyan mb-4">M5</div>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Member 5</h3>
+                        <p class="text-xs font-rajdhani uppercase tracking-wider text-neonCyan mb-3">Social Media Manager</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Schedules posts, responds to comments, and tracks likes, follows, shares, and reach.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="border-t border-white/10 bg-[#080a0f] py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                <div>
+                    <p class="font-display font-bold text-lg text-white">HK<span class="text-neonCyan">GAME</span></p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        HKGAME | Group E – Po Leung Kuk Choi Kai Yau School | Year 9 IGCSE Global Perspectives (2026)
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-rajdhani uppercase tracking-wider text-slate-400">
+                    <a href="#big-picture" class="hover:text-neonCyan transition-colors">Big Picture</a>
+                    <span>•</span>
+                    <a href="#games" class="hover:text-neonCyan transition-colors">Games</a>
+                    <span>•</span>
+                    <a href="#careers" class="hover:text-neonCyan transition-colors">Careers</a>
+                    <span>•</span>
+                    <a href="#campaign" class="hover:text-neonCyan transition-colors">Instagram</a>
+                    <span>•</span>
+                    <a href="#faq" class="hover:text-neonCyan transition-colors">FAQ</a>
+                    <span>•</span>
+                    <a href="#team" class="hover:text-neonCyan transition-colors">Group E</a>
+                </div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-6 pt-6 border-t border-white/5 text-center md:text-left leading-relaxed">
+                Data sources: Newzoo Global Esports Report (2025); HKSAR Government press releases and Legislative Council papers (2025); Cyberport; International Olympic Committee (2025); publisher announcements and public player trackers. All figures are rounded approximations for educational use and may change as new reports are published.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const closeMobile = () => mobileMenu.classList.add('hidden');
+
+            // ================= SECTION TABS & SUBTABS =================
+            const subConfig = {
+                issue: {
+                    defaultSub: 'issue',
+                    panels: [
+                        { id: 'introduction', label: 'Introduction' },
+                        { id: 'issue', label: 'Survey Data' },
+                        { id: 'big-picture', label: 'Global & Hong Kong' }
+                    ]
+                },
+                why: {
+                    defaultSub: 'benefits-core',
+                    panels: [
+                        { id: 'benefits-core', label: 'Why Esports Matters' },
+                        { id: 'how-gaming-helps', label: 'How Gaming Helps' },
+                        { id: 'myth-fact', label: 'Myth vs Fact' }
+                    ]
+                }
+            };
+            const subState = { issue: 'issue', why: 'benefits-core' };
+            const builtSubBars = {};
+
+            const createSubBar = (group, extraClass) => {
+                const cfg = subConfig[group];
+                const bar = document.createElement('div');
+                bar.className = 'subtab-bar ' + (extraClass || '');
+                bar.dataset.subGroup = group;
+                cfg.panels.forEach(p => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'subtab-btn';
+                    b.dataset.sub = p.id;
+                    b.textContent = p.label;
+                    bar.appendChild(b);
+                });
+                builtSubBars[group] = bar;
+                return bar;
+            };
+
+            // Issue group subtab bar: sits above the #introduction / #issue / #big-picture sections
+            (() => {
+                const wrap = document.createElement('div');
+                wrap.className = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-10';
+                wrap.setAttribute('data-tab-panel', 'issue');
+                wrap.appendChild(createSubBar('issue', ''));
+                const first = document.getElementById('introduction');
+                if (first) first.parentNode.insertBefore(wrap, first);
+            })();
+
+            // Why group subtab bar: sits inside #benefits, above #benefits-core
+            (() => {
+                const core = document.getElementById('benefits-core');
+                if (!core) return;
+                core.parentNode.insertBefore(createSubBar('why', 'mb-10 md:mb-12'), core);
+            })();
+
+            const applySub = (group, sub, animate) => {
+                const cfg = subConfig[group];
+                if (!cfg) return;
+                if (!cfg.panels.some(p => p.id === sub)) sub = cfg.defaultSub;
+                subState[group] = sub;
+                cfg.panels.forEach(p => {
+                    const el = document.getElementById(p.id);
+                    if (!el) return;
+                    const show = p.id === sub;
+                    el.classList.toggle('hidden', !show);
+                    if (group === 'why') el.classList.toggle('sub-shown', show && p.id !== 'benefits-core');
+                    el.classList.remove('tab-anim');
+                    if (animate && show) { void el.offsetWidth; el.classList.add('tab-anim'); }
+                });
+                const bar = builtSubBars[group];
+                if (bar) bar.querySelectorAll('.subtab-btn').forEach(b => {
+                    const on = b.dataset.sub === sub;
+                    b.classList.toggle('active', on);
+                    b.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                // keep the header dropdown highlight in sync
+                document.querySelectorAll('.dd-item[data-sub]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.sub === sub);
+                });
+            };
+
+            const activateTab = (tab, sub, opts) => {
+                opts = opts || {};
+                if (!document.querySelector('[data-tab-panel="' + tab + '"]')) tab = 'home';
+                document.querySelectorAll('[data-tab-panel]').forEach(el => {
+                    const show = el.dataset.tabPanel === tab;
+                    el.classList.toggle('hidden', !show);
+                    el.classList.remove('tab-anim');
+                    if (show) { void el.offsetWidth; el.classList.add('tab-anim'); }
+                });
+                document.querySelectorAll('.nav-tab, .tab-btn, .mobile-tab').forEach(b => {
+                    b.classList.toggle('active', b.dataset.tab === tab);
+                });
+                if (subConfig[tab]) applySub(tab, sub || subState[tab], false);
+                if (opts.scroll !== false) {
+                    window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
+                }
+            };
+
+            const findTabForId = (id) => {
+                const el = document.getElementById(id);
+                if (!el) return null;
+                for (const g in subConfig) {
+                    for (const p of subConfig[g].panels) {
+                        const pel = document.getElementById(p.id);
+                        if (pel && (pel === el || pel.contains(el) || el.contains(pel))) return { tab: g, sub: p.id };
+                    }
+                }
+                const panel = el.closest('[data-tab-panel]');
+                if (panel) return { tab: panel.dataset.tabPanel, sub: null };
+                return null;
+            };
+
+            const routeHash = (doScroll) => {
+                const raw = decodeURIComponent((location.hash || '').replace('#', ''));
+                const el = raw ? document.getElementById(raw) : null;
+                const found = el ? findTabForId(raw) : null;
+                if (!found) { activateTab('home', null, { instant: true }); return; }
+                activateTab(found.tab, found.sub, { scroll: false });
+                if (doScroll !== false) {
+                    requestAnimationFrame(() => {
+                        setTimeout(() => {
+                            const target = document.getElementById(raw);
+                            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 90);
+                    });
+                }
+            };
+
+            // One delegated click handler for tabs, subtabs and in-page anchors
+            document.addEventListener('click', (e) => {
+                const tabEl = e.target.closest('[data-tab]');
+                if (tabEl) {
+                    e.preventDefault();
+                    closeMobile();
+                    const tab = tabEl.dataset.tab;
+                    const sub = tabEl.dataset.sub || null;
+                    const genre = tabEl.dataset.genre || null;
+                    // Close any open dropdown (focus-within / hover states)
+                    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+                    activateTab(tab, sub);
+                    if (genre) {
+                        const fbtn = document.querySelector('.filter-btn[data-filter="' + genre + '"]');
+                        if (fbtn) fbtn.click();
+                    }
+                    const hashId = sub || (subConfig[tab] ? subState[tab] : tab);
+                    if (location.hash.replace('#', '') !== hashId) history.replaceState(null, '', '#' + hashId);
+                    return;
+                }
+                const subBtn = e.target.closest('.subtab-btn');
+                if (subBtn) {
+                    const group = subBtn.closest('.subtab-bar').dataset.subGroup;
+                    applySub(group, subBtn.dataset.sub, true);
+                    if (location.hash.replace('#', '') !== subBtn.dataset.sub) {
+                        history.replaceState(null, '', '#' + subBtn.dataset.sub);
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                const link = e.target.closest('a[href^="#"]');
+                if (link) {
+                    e.preventDefault();
+                    closeMobile();
+                    const id = link.getAttribute('href').slice(1);
+                    if (location.hash.replace('#', '') !== id) history.replaceState(null, '', '#' + id);
+                    routeHash(true);
+                }
+            });
+
+            window.addEventListener('hashchange', () => routeHash(true));
+
+            // Initial route (supports deep links like index.html#games or #how-gaming-helps)
+            routeHash(true);
+
+            // Animate 38.5% Data Spotlight when visible
+            let statsAnimated = false;
+            const ring = document.getElementById('radial-ring');
+            const counter = document.getElementById('stat-counter');
+            const barWatched = document.getElementById('bar-watched');
+            const barUnreached = document.getElementById('bar-unreached');
+
+            const animateStats = () => {
+                if (statsAnimated) return;
+                statsAnimated = true;
+
+                const target = 38.5;
+                const circumference = 515.22; // 2 * PI * 82
+                const offset = circumference - (target / 100) * circumference;
+
+                ring.style.strokeDashoffset = offset;
+                barWatched.style.width = '38.5%';
+                barUnreached.style.width = '61.5%';
+
+                let current = 0;
+                const duration = 1200;
+                const startTime = performance.now();
+
+                const step = (now) => {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    current = progress * target;
+                    counter.textContent = current.toFixed(1) + '%';
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        counter.textContent = '38.5%';
+                    }
+                };
+                requestAnimationFrame(step);
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateStats();
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            observer.observe(document.getElementById('issue'));
+
+            // Game Category Filtering
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const gameCards = document.querySelectorAll('.game-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-neonCyan', 'text-[#0b0e14]');
+                        b.classList.add('bg-white/5', 'text-slate-300');
+                    });
+                    btn.classList.add('bg-neonCyan', 'text-[#0b0e14]');
+                    btn.classList.remove('bg-white/5', 'text-slate-300');
+
+                    const filter = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.dd-item[data-genre]').forEach(d => {
+                        d.classList.toggle('active', d.dataset.genre === filter);
+                    });
+                    gameCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Interactive Success Tracker Simulation
+            let likes = 142;
+            let follows = 58;
+            let shares = 34;
+            let reach = 610;
+            const goal = 1000;
+
+            const boostBtn = document.getElementById('simulate-boost');
+            boostBtn.addEventListener('click', () => {
+                likes += Math.floor(Math.random() * 18) + 8;
+                follows += Math.floor(Math.random() * 7) + 3;
+                shares += Math.floor(Math.random() * 5) + 2;
+                reach = Math.min(goal, reach + Math.floor(Math.random() * 70) + 35);
+
+                document.getElementById('metric-likes').textContent = likes;
+                document.getElementById('metric-follows').textContent = follows;
+                document.getElementById('metric-shares').textContent = shares;
+                document.getElementById('metric-reach').textContent = reach;
+
+                const pct = Math.min(100, Math.round((reach / goal) * 100));
+                document.getElementById('goal-percent').textContent = pct + '%';
+                document.getElementById('goal-bar').style.width = pct + '%';
+            });
+
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-toggle');
+                const panel = item.querySelector('.faq-panel');
+                const icon = item.querySelector('.faq-icon');
+                btn.addEventListener('click', () => {
+                    const wasOpen = item.classList.contains('open');
+                    faqItems.forEach(other => {
+                        other.classList.remove('open');
+                        other.querySelector('.faq-panel').classList.add('hidden');
+                        other.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                        other.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+                    });
+                    if (!wasOpen) {
+                        item.classList.add('open');
+                        panel.classList.remove('hidden');
+                        icon.style.transform = 'rotate(180deg)';
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
